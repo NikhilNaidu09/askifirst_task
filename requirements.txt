@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+streamlit
+requests
+sqlalchemy
+python-dotenv
+langchain
+langchain-groq
+langchain-google-genai
+pydantic
