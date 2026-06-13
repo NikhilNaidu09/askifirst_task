@@ -165,6 +165,12 @@ def create_new_thread():
         res = requests.post(f"{API_BASE_URL}/thread")
         if res.status_code == 201:
             return res.json().get("thread_id")
+        else:
+            try:
+                err_msg = res.json().get("detail", "Unknown backend error")
+            except Exception:
+                err_msg = res.text
+            st.sidebar.error(f"Failed to create thread (Status {res.status_code}): {err_msg}")
     except Exception as e:
         st.sidebar.error(f"Error creating thread: {e}")
     return None
