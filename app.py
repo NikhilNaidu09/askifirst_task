@@ -236,6 +236,10 @@ def get_gemini_llm():
 # FastAPI Endpoints
 # ==========================================
 
+@app.get("/")
+def read_root():
+    return {"status": "online", "message": "AI Chat Application with Universal Memory Backend"}
+
 @app.post("/thread", response_model=dict, status_code=status.HTTP_201_CREATED)
 def create_thread(thread_data: ThreadCreate = ThreadCreate(), db: Session = Depends(get_db)):
     """Creates a new thread and returns its ID."""

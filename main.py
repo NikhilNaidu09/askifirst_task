@@ -12,7 +12,7 @@ st.set_page_config(
 )
 
 # Backend API Configuration
-API_BASE_URL = os.getenv("BACKEND_URL", "http://localhost:8000")
+API_BASE_URL = os.getenv("BACKEND_URL", "http://127.0.0.1:8000")
 
 # Custom CSS for Premium Glassmorphic / Dark Aesthetics
 st.markdown("""
